@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>怒江老窝荣华村 · 百华谷野桂花蜜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c8956c;
+            --gold-light: #e8c9a0;
+            --gold-dark: #a67c52;
+            --green: #5a7d5a;
+            --green-light: #8fb58f;
+            --green-dark: #3d5c3d;
+            --cream: #fef9f0;
+            --dark: #2c2416;
+            --text: #4a3f2e;
+            --text-light: #7a6f5e;
+            --shadow: rgba(44, 36, 22, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        .audio-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 2px 20px var(--shadow);
+            transform: translateY(-100%);
+            animation: slideDown 1s ease 1s forwards;
+        }
+
+        @keyframes slideDown {
+            to { transform: translateY(0); }
+        }
+
+        .audio-bar .audio-icon {
+            font-size: 24px;
+            color: var(--gold);
+        }
+
+        .audio-bar .audio-info {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .audio-bar button {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .audio-bar button:hover {
+            background: var(--gold-dark);
+            transform: scale(1.05);
+        }
+
+        .audio-bar .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .audio-bar input[type="range"] {
+            width: 80px;
+            accent-color: var(--gold);
+        }
+
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(42, 60, 30, 0.7) 0%, rgba(90, 70, 30, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.5s forwards;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            opacity: 0;
+            animation: fadeUp 1s ease 0.8s forwards;
+            text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.1s forwards;
+            color: var(--gold-light);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.4s forwards;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeUp 1s ease 2s forwards;
+            cursor: pointer;
+        }
+
+        .scroll-indicator .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 13px;
+            position: relative;
+            margin: 0 auto 10px;
+        }
+
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 2px;
+            animation: scrollMove 2s infinite;
+        }
+
+        @keyframes scrollMove {
+            0%, 100% { top: 8px; opacity: 1; }
+            50% { top: 20px; opacity: 0; }
+        }
+
+        .scroll-indicator span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(200, 149, 108, 0.15);
+            color: var(--gold-dark);
+            border-radius: 20px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        .advantages {
+            background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);
+        }
+
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .advantage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--green-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(44, 36, 22, 0.2);
+        }
+
+        .advantage-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: white;
+        }
+
+        .advantage-card h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .advantage-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .gallery {
+            background: var(--dark);
+            padding: 100px 20px;
+        }
+
+        .gallery .section-title,
+        .gallery .section-subtitle {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 0.8;
+        }
+
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            color: white;
+            z-index: 2;
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .caption {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .process {
+            background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+        }
+
+        .process-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .process-tab {
+            padding: 12px 30px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold-dark);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .process-tab.active,
+        .process-tab:hover {
+            background: var(--gold);
+            color: white;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--gold), var(--green-light));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.reveal {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+            transform: translateX(30px);
+        }
+
+        .timeline-item:nth-child(even).reveal {
+            transform: translateX(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px var(--gold-light);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            max-width: 380px;
+            position: relative;
+            margin: 0 30px;
+        }
+
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            right: -20px;
+            border-left-color: white;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -20px;
+            border-right-color: white;
+        }
+
+        .timeline-step {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .craft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .craft-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .craft-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .craft-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .craft-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(to top, white, transparent);
+        }
+
+        .craft-info {
+            padding: 20px 25px 30px;
+            text-align: center;
+        }
+
+        .craft-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+            border: 4px solid white;
+            font-size: 14px;
+        }
+
+        .craft-info h3 {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.1rem;
+            margin: 15px 0 10px;
+            color: var(--dark);
+        }
+
+        .craft-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .vision {
+            position: relative;
+            padding: 120px 20px;
+            background: var(--cream);
+            overflow: hidden;
+        }
+
+        .vision::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(200, 149, 108, 0.1) 0%, transparent 70%);
+        }
+
+        .vision-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .vision-quote {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2rem;
+            color: var(--dark);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .vision-quote::before,
+        .vision-quote::after {
+            font-size: 4rem;
+            color: var(--gold);
+            position: absolute;
+            line-height: 1;
+        }
+
+        .vision-quote::before {
+            content: '"';
+            top: -20px;
+            left: -40px;
+        }
+
+        .vision-quote::after {
+            content: '"';
+            bottom: -40px;
+            right: -40px;
+        }
+
+        .vision-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        footer .brand {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 1.5rem;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 1.8rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+            .timeline-dot { left: 20px; transform: none; }
+            .timeline-item .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -20px; right: auto;
+                border-left-color: transparent;
+                border-right-color: white;
+            }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+            .vision-quote { font-size: 1.4rem; }
+            .vision-quote::before, .vision-quote::after { display: none; }
+        }
+
+        .petal {
+            position: fixed;
+            top: -10px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.8;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 音频控制栏 -->
+    <div class="audio-bar">
+        <span class="audio-icon">🎵</span>
+        <span class="audio-info">正在播放：山涧溪流 · 自然轻音乐</span>
+        <button id="playBtn" onclick="toggleMusic()">▶ 播放音乐</button>
+        <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" id="volume" min="0" max="100" value="30" onchange="setVolume()">
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=relaxing-mountains-rivers-streams-running-water-18178.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">云南 · 怒江 · 老窝镇 · 荣华村</div>
+            <h1>百华谷野桂花蜜</h1>
+            <p class="subtitle">源于万亩野生桂花林的天然馈赠</p>
+            <p class="hero-desc">
+                依托怒江州得天独厚的自然生态，万亩连片野生桂花林在阳春三月竞相绽放，
+                中华蜜蜂在此采集天然花蜜，酿就出品质卓越的高端野桂花蜂蜜。
+            </p>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('advantages')">
+            <div class="mouse"></div>
+            <span>向下探索</span>
+        </div>
+    </section>
+
+    <section class="section advantages" id="advantages">
+        <div class="section-header">
+            <div class="section-tag">PROJECT ADVANTAGES</div>
+            <h2 class="section-title">项目核心优势</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">好生态孕育优质野桂花蜜，每一滴都是怒江大山深处的自然馈赠</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">🌿</div>
+                <h3>万亩蜜源基地</h3>
+                <p>泸水市老窝镇荣华村分水岭拥有万亩连片野生桂花林，稀缺性极高的天然优质蜜源基地，生态纯净、无人工污染。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🌸</div>
+                <h3>阳春三月花期</h3>
+                <p>每年三月，漫山遍野的野桂花竞相绽放，花香浓郁、蜜源充沛，为中华蜜蜂提供了绝佳的采蜜自然条件。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🐝</div>
+                <h3>中华蜜蜂酿制</h3>
+                <p>优选本土中华蜜蜂，适配本地山林气候，300群健康蜂群稳定采蜜，不干预自然酿蜜过程，保证纯天然属性。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">✨</div>
+                <h3>高端品质认证</h3>
+                <p>富含有机酸、蛋白质、多种维生素，品质天然高端，绿色健康特质深受高端消费市场青睐，市场认可度极高。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="section-header" style="margin-bottom: 50px;">
+            <div class="section-tag" style="background: rgba(255,255,255,0.15); color: var(--gold-light);">GALLERY</div>
+            <h2 class="section-title">自然生态 · 蜜源基地</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">
+                走进怒江老窝荣华村，感受万亩野桂花林的生态之美
+            </p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="gallery-bee-flower.jpg" alt="蜜蜂在野桂花间采蜜">
+                <div class="caption">中华蜜蜂在野桂花间采蜜</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-osmanthus.jpg" alt="野桂花盛开">
+                <div class="caption">野桂花盛开</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-mountain.jpg" alt="怒江山水风光">
+                <div class="caption">怒江山水风光</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-beehive.jpg" alt="生态蜂箱">
+                <div class="caption">生态蜂箱</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-honey.jpg" alt="金黄蜂蜜">
+                <div class="caption">金黄蜂蜜</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process" id="breeding">
+        <div class="section-header">
+            <div class="section-tag">BREEDING PROCESS</div>
+            <h2 class="section-title">生态蜜蜂养殖流程</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                专业运营，全程标准化、生态化养殖
+            </p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">01</div>
+                    <h3>选址布局</h3>
+                    <p>依托老窝镇分水岭万亩野生桂花专属蜜源区，定点布设养殖点位，充分利用天然野桂花蜜源优势，杜绝杂蜜、污染蜜源。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">02</div>
+                    <h3>蜂群培育</h3>
+                    <p>优选本土优质中华蜜蜂，适配本地山林气候与蜜源环境，养殖共计300群中华蜜蜂，蜂群健康、采蜜能力稳定。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">03</div>
+                    <h3>全程精细化管护</h3>
+                    <p>企业从上至下高度重视蜜源保护与蜂群养护，团队专人常态化巡查、管护蜂群，全程遵循生态养殖原则，不干预自然酿蜜过程。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">04</div>
+                    <h3>自然成熟采蜜</h3>
+                    <p>遵循自然生长规律，等待蜜蜂充分采集野桂花花蜜、自然酿造成熟后，再进行统一采蜜，最大程度保留蜂蜜的营养与原生花香。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="craft" style="background: linear-gradient(180deg, var(--cream) 0%, #fff 100%);">
+        <div class="section-header">
+            <div class="section-tag">CRAFTSMANSHIP</div>
+            <h2 class="section-title">专业制作工艺流程</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                原蜜采集完成后，结合传统工艺与现代无菌净化技术，多道工序精细加工
+            </p>
+        </div>
+        <div class="craft-grid">
+            <div class="craft-card">
+                <div class="craft-img" style="background-image: url('craft-transport.jpg')"></div>
+                <div class="craft-info">
+                    <div class="craft-step">01</div>
+                    <h3>原蜜转运入库</h3>
+                    <p>新鲜野桂花原蜜全程密闭转运至生产基地，杜绝运输过程污染。</p>
+                </div>
+            </div>
+            <div class="craft-card">
+                <div class="craft-img" style="background-image: url('craft-filter.jpg')"></div>
+                <div class="craft-info">
+                    <div class="craft-step">02</div>
+                    <h3>多级精细过滤</h3>
+                    <p>对原蜜进行三次专业过滤，有效过滤蜂蜡、杂质，提纯蜂蜜质地。</p>
+                </div>
+            </div>
+            <div class="craft-card">
+                <div class="craft-img" style="background-image: url('craft-sterilize.jpg')"></div>
+                <div class="craft-info">
+                    <div class="craft-step">03</div>
+                    <h3>无菌消毒杀菌</h3>
+                    <p>在10万级净化度无菌车间进行专业消毒，保留核心营养成分。</p>
+                </div>
+            </div>
+            <div class="craft-card">
+                <div class="craft-img" style="background-image: url('craft-package.jpg')"></div>
+                <div class="craft-info">
+                    <div class="craft-step">04</div>
+                    <h3>标准化无菌包装</h3>
+                    <p>在无菌环境下完成封装，全程封闭生产，杜绝二次污染。</p>
+                </div>
+            </div>
+            <div class="craft-card">
+                <div class="craft-img" style="background-image: url('craft-inspect.jpg')"></div>
+                <div class="craft-info">
+                    <div class="craft-step">05</div>
+                    <h3>成品检验上市</h3>
+                    <p>成品经过品质核验，合格产品正式面向市场销售。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision" id="vision">
+        <div class="vision-content">
+            <div class="section-tag">BRAND VISION</div>
+            <h2 class="section-title" style="margin-bottom: 30px;">品牌发展愿景</h2>
+            <div class="section-divider"></div>
+            <p class="vision-quote">
+                让怒江原生态野桂花蜜走出大山、走向更广阔的市场
+            </p>
+            <p>
+                未来，企业将持续依托怒江州万亩稀缺野生桂花蜜源资源，持续优化生态养殖与生产流程，
+                全力打造野桂花蜂蜜绿色食品追溯基地，完善产品品质溯源体系，持续升级产品品质，深耕高端消费市场。
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand">百华谷 · 野桂花蜜</div>
+        <p>怒江州泸水市老窝镇荣华村</p>
+        <p style="margin-top: 10px; opacity: 0.6;">源自大自然的珍贵馈赠</p>
+    </footer>
+
+    <script>
+        let isPlaying = false;
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '▶ 播放音乐';
+                isPlaying = false;
+            } else {
+                audio.play().catch(e => { console.log('音频播放需要用户交互'); });
+                playBtn.innerHTML = '⏸ 暂停音乐';
+                isPlaying = true;
+            }
+        }
+        
+        function setVolume() {
+            const vol = document.getElementById('volume').value;
+            audio.volume = vol / 100;
+        }
+        
+        // 初始音量 30%
+        audio.volume = 0.3;
+
+        // 用户首次交互时自动尝试播放（浏览器策略允许）
+        let autoPlayed = false;
+        document.addEventListener('click', function tryAutoPlay() {
+            if (!autoPlayed && !isPlaying) {
+                audio.play().then(() => {
+                    playBtn.innerHTML = '⏸ 暂停音乐';
+                    isPlaying = true;
+                }).catch(() => {});
+                autoPlayed = true;
+            }
+        }, { once: true });
+
+        // 滚动动画
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('reveal');
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.innerHTML = '🌸';
+            petal.style.left = Math.random() * window.innerWidth + 'px';
+            petal.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 3000);
+
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const audioBar = document.querySelector('.audio-bar');
+            audioBar.style.boxShadow = currentScroll > 100 ? '0 2px 30px rgba(0,0,0,0.1)' : '0 2px 20px var(--shadow)';
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
